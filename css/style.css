@@ -82,27 +82,54 @@ a { color: inherit; text-decoration: none; }
   position:relative; z-index:5; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* 3D Emerald */
-.emerald { position:absolute; inset:0; display:grid; place-items:center; perspective:500px; }
-.emerald__gem { width:64px; height:64px; position:relative; transform-style:preserve-3d; animation:emeraldSpin 4s ease-in-out infinite; }
-.emerald__face { position:absolute; inset:0; border:1px solid rgba(16,185,129,.45);
-  background:linear-gradient(135deg, rgba(16,185,129,.15), rgba(52,211,153,.06)); backdrop-filter:blur(2px); }
-.emerald__face--fr { transform:translateZ(32px); }
-.emerald__face--bk { transform:rotateY(180deg) translateZ(32px); }
-.emerald__face--lt { transform:rotateY(-90deg) translateZ(32px); }
-.emerald__face--rt { transform:rotateY(90deg) translateZ(32px); }
-.emerald__face--tp { transform:rotateX(90deg) translateZ(32px); border-color:rgba(52,211,153,.65);
-  background:linear-gradient(135deg, rgba(52,211,153,.28), rgba(16,185,129,.08)); }
-.emerald__face--bt { transform:rotateX(-90deg) translateZ(32px); }
-.emerald__glow { position:absolute; width:100px; height:100px; border-radius:50%;
-  background:radial-gradient(circle, rgba(16,185,129,.4), rgba(52,211,153,.1) 50%, transparent 70%);
-  animation:emeraldGlow 2s ease-in-out infinite alternate; filter:blur(14px); }
+/* 3D Multi-faceted Emerald Diamond */
+.emerald { position:absolute; inset:0; display:grid; place-items:center; perspective:600px; }
+.emerald__gem { width:0; height:0; position:relative; transform-style:preserve-3d; animation:emeraldSpin 5s ease-in-out infinite; }
+
+/* Crown facets — 8 upper triangular faces angled outward */
+.em-crown { --r:0deg; position:absolute; width:38px; height:30px;
+  transform-origin:bottom center;
+  transform:rotateY(var(--r)) translateZ(26px) rotateX(-35deg);
+  clip-path:polygon(50% 0%, 100% 100%, 0% 100%);
+  background:linear-gradient(180deg, rgba(52,211,153,.35), rgba(16,185,129,.12));
+  border-bottom:1px solid rgba(52,211,153,.5);
+  left:-19px; top:-30px; }
+.em-crown::after { content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.12) 50%, transparent);
+  clip-path:inherit; }
+
+/* Pavilion facets — 8 lower inverted triangular faces */
+.em-pav { --r:0deg; position:absolute; width:38px; height:36px;
+  transform-origin:top center;
+  transform:rotateY(var(--r)) translateZ(26px) rotateX(55deg);
+  clip-path:polygon(0% 0%, 100% 0%, 50% 100%);
+  background:linear-gradient(0deg, rgba(16,185,129,.08), rgba(52,211,153,.25));
+  border-top:1px solid rgba(52,211,153,.4);
+  left:-19px; top:0; }
+.em-pav::after { content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg, transparent, rgba(167,243,208,.1) 50%, transparent);
+  clip-path:inherit; }
+
+/* Table — flat octagonal top cap */
+.em-table { position:absolute; width:36px; height:36px;
+  transform:rotateX(90deg) translateZ(18px);
+  clip-path:polygon(30% 0%,70% 0%,100% 30%,100% 70%,70% 100%,30% 100%,0% 70%,0% 30%);
+  background:linear-gradient(135deg, rgba(52,211,153,.4), rgba(16,185,129,.15));
+  border:1px solid rgba(167,243,208,.5);
+  left:-18px; top:-18px; }
+
+/* Glow underneath */
+.emerald__glow { position:absolute; width:110px; height:110px; border-radius:50%;
+  background:radial-gradient(circle, rgba(16,185,129,.45), rgba(52,211,153,.12) 50%, transparent 72%);
+  animation:emeraldGlow 2s ease-in-out infinite alternate; filter:blur(16px); }
 @keyframes emeraldSpin {
-  0%   { transform:rotateX(-20deg) rotateY(0deg); }
-  50%  { transform:rotateX(15deg) rotateY(180deg); }
-  100% { transform:rotateX(-20deg) rotateY(360deg); }
+  0%   { transform:rotateX(-25deg) rotateY(0deg); }
+  25%  { transform:rotateX(-5deg) rotateY(90deg); }
+  50%  { transform:rotateX(20deg) rotateY(180deg); }
+  75%  { transform:rotateX(-5deg) rotateY(270deg); }
+  100% { transform:rotateX(-25deg) rotateY(360deg); }
 }
-@keyframes emeraldGlow { 0% { opacity:.5; transform:scale(.85); } 100% { opacity:1; transform:scale(1.15); } }
+@keyframes emeraldGlow { 0% { opacity:.4; transform:scale(.8); } 100% { opacity:1; transform:scale(1.2); } }
 .loader__meta { display:flex; flex-direction:column; align-items:center; gap:12px; width:min(300px,70vw); }
 .loader__label { font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:var(--ink-dim); }
 .loader__bar { width:100%; height:2px; background:rgba(140,190,255,.14); border-radius:2px; overflow:hidden; }
