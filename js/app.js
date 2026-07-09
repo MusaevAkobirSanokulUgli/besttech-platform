@@ -209,6 +209,42 @@ const canTilt = !reduced && !matchMedia('(pointer: coarse)').matches;
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
 
+/* ── Tech marquee with real logos ─────────────────────────── */
+(() => {
+  const wrap = $('#techMarquee'); if (!wrap) return;
+  const TECHS = [
+    { name: 'ROS 2',         logo: 'https://cdn.simpleicons.org/ros/22b573' },
+    { name: 'NVIDIA Isaac',  logo: 'https://cdn.simpleicons.org/nvidia/76b900' },
+    { name: 'Kubernetes',    logo: 'https://cdn.simpleicons.org/kubernetes/326ce5' },
+    { name: 'PyTorch',       logo: 'https://cdn.simpleicons.org/pytorch/ee4c2c' },
+    { name: 'Docker',        logo: 'https://cdn.simpleicons.org/docker/2496ed' },
+    { name: 'Terraform',     logo: 'https://cdn.simpleicons.org/terraform/844fba' },
+    { name: 'Grafana',       logo: 'https://cdn.simpleicons.org/grafana/f46800' },
+    { name: 'Python',        logo: 'https://cdn.simpleicons.org/python/3776ab' },
+    { name: 'React',         logo: 'https://cdn.simpleicons.org/react/61dafb' },
+    { name: 'TensorFlow',    logo: 'https://cdn.simpleicons.org/tensorflow/ff6f00' },
+    { name: 'AWS',           logo: 'https://cdn.simpleicons.org/amazonaws/ff9900' },
+    { name: 'Linux',         logo: 'https://cdn.simpleicons.org/linux/fcc624' },
+    { name: 'PostgreSQL',    logo: 'https://cdn.simpleicons.org/postgresql/4169e1' },
+    { name: 'GitHub',        logo: 'https://cdn.simpleicons.org/github/f0f0f0' },
+    { name: 'Three.js',      logo: 'https://cdn.simpleicons.org/threedotjs/f0f0f0' },
+    { name: 'OpenCV',        logo: 'https://cdn.simpleicons.org/opencv/5c3ee8' },
+  ];
+  function buildStrip() {
+    const s = document.createElement('span');
+    TECHS.forEach((t, i) => {
+      if (i > 0) { const dot = document.createElement('i'); s.appendChild(dot); }
+      const item = document.createElement('span');
+      item.className = 'tech-item';
+      item.innerHTML = `<img src="${t.logo}" alt="${t.name}" width="22" height="22" loading="lazy"><span>${t.name}</span>`;
+      s.appendChild(item);
+    });
+    return s;
+  }
+  wrap.appendChild(buildStrip());
+  wrap.appendChild(buildStrip());
+})();
+
 /* ── Live HUD ticks ──────────────────────────────────────── */
 (() => {
   const l = $('.hud__tick--l'), r = $('.hud__tick--r'); if (!l || !r || reduced) return;
