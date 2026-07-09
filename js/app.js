@@ -223,7 +223,7 @@ const canTilt = !reduced && !matchMedia('(pointer: coarse)').matches;
     { name: 'Python',        logo: 'https://cdn.simpleicons.org/python/3776ab' },
     { name: 'React',         logo: 'https://cdn.simpleicons.org/react/61dafb' },
     { name: 'TensorFlow',    logo: 'https://cdn.simpleicons.org/tensorflow/ff6f00' },
-    { name: 'AWS',           logo: 'https://cdn.simpleicons.org/amazonaws/ff9900' },
+    { name: 'AWS',           logo: 'https://cdn.simpleicons.org/amazonwebservices/ff9900' },
     { name: 'Linux',         logo: 'https://cdn.simpleicons.org/linux/fcc624' },
     { name: 'PostgreSQL',    logo: 'https://cdn.simpleicons.org/postgresql/4169e1' },
     { name: 'GitHub',        logo: 'https://cdn.simpleicons.org/github/f0f0f0' },
