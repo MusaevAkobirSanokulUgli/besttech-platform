@@ -75,11 +75,34 @@ a { color: inherit; text-decoration: none; }
 .loader { position: fixed; inset:0; z-index: 1000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:38px;
   background: radial-gradient(120% 120% at 50% 40%, #0a0f22, #04050a 80%); transition: opacity .8s var(--ease), visibility .8s; }
 .loader.is-done { opacity:0; visibility:hidden; }
-.loader__core { position:relative; width:120px; height:120px; display:grid; place-items:center; }
+.loader__core { position:relative; width:150px; height:150px; display:grid; place-items:center; }
 .loader__ring { position:absolute; inset:0; border-radius:50%; border:1px solid transparent; border-top-color: var(--cyan); border-right-color: var(--live); animation: spin 1.1s linear infinite; }
 .loader__ring--2 { inset:16px; border-top-color: var(--azure); border-left-color: var(--violet); animation-duration:1.7s; animation-direction:reverse; }
-.loader__glyph { font-weight:700; letter-spacing:.08em; font-size:20px; background: var(--grad-tech); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.loader__glyph { font-weight:700; letter-spacing:.12em; font-size:18px; background: var(--grad-tech); -webkit-background-clip:text; background-clip:text; color:transparent;
+  position:relative; z-index:5; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* 3D Emerald */
+.emerald { position:absolute; inset:0; display:grid; place-items:center; perspective:500px; }
+.emerald__gem { width:64px; height:64px; position:relative; transform-style:preserve-3d; animation:emeraldSpin 4s ease-in-out infinite; }
+.emerald__face { position:absolute; inset:0; border:1px solid rgba(16,185,129,.45);
+  background:linear-gradient(135deg, rgba(16,185,129,.15), rgba(52,211,153,.06)); backdrop-filter:blur(2px); }
+.emerald__face--fr { transform:translateZ(32px); }
+.emerald__face--bk { transform:rotateY(180deg) translateZ(32px); }
+.emerald__face--lt { transform:rotateY(-90deg) translateZ(32px); }
+.emerald__face--rt { transform:rotateY(90deg) translateZ(32px); }
+.emerald__face--tp { transform:rotateX(90deg) translateZ(32px); border-color:rgba(52,211,153,.65);
+  background:linear-gradient(135deg, rgba(52,211,153,.28), rgba(16,185,129,.08)); }
+.emerald__face--bt { transform:rotateX(-90deg) translateZ(32px); }
+.emerald__glow { position:absolute; width:100px; height:100px; border-radius:50%;
+  background:radial-gradient(circle, rgba(16,185,129,.4), rgba(52,211,153,.1) 50%, transparent 70%);
+  animation:emeraldGlow 2s ease-in-out infinite alternate; filter:blur(14px); }
+@keyframes emeraldSpin {
+  0%   { transform:rotateX(-20deg) rotateY(0deg); }
+  50%  { transform:rotateX(15deg) rotateY(180deg); }
+  100% { transform:rotateX(-20deg) rotateY(360deg); }
+}
+@keyframes emeraldGlow { 0% { opacity:.5; transform:scale(.85); } 100% { opacity:1; transform:scale(1.15); } }
 .loader__meta { display:flex; flex-direction:column; align-items:center; gap:12px; width:min(300px,70vw); }
 .loader__label { font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:var(--ink-dim); }
 .loader__bar { width:100%; height:2px; background:rgba(140,190,255,.14); border-radius:2px; overflow:hidden; }
