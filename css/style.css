@@ -82,54 +82,51 @@ a { color: inherit; text-decoration: none; }
   position:relative; z-index:5; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* 3D Multi-faceted Emerald Diamond */
-.emerald { position:absolute; inset:0; display:grid; place-items:center; perspective:600px; }
-.emerald__gem { width:0; height:0; position:relative; transform-style:preserve-3d; animation:emeraldSpin 5s ease-in-out infinite; }
+/* 3D Brilliant-cut Diamond */
+.emerald { position:absolute; inset:0; display:grid; place-items:center; perspective:700px; }
+.emerald__gem { width:70px; height:80px; position:relative; transform-style:preserve-3d;
+  animation:diaSpin 5s linear infinite; }
 
-/* Crown facets — 8 upper triangular faces angled outward */
-.em-crown { --r:0deg; position:absolute; width:38px; height:30px;
-  transform-origin:bottom center;
-  transform:rotateY(var(--r)) translateZ(26px) rotateX(-35deg);
-  clip-path:polygon(50% 0%, 100% 100%, 0% 100%);
-  background:linear-gradient(180deg, rgba(52,211,153,.35), rgba(16,185,129,.12));
-  border-bottom:1px solid rgba(52,211,153,.5);
-  left:-19px; top:-30px; }
-.em-crown::after { content:''; position:absolute; inset:0;
-  background:linear-gradient(90deg, transparent, rgba(255,255,255,.12) 50%, transparent);
-  clip-path:inherit; }
+/* Each face = diamond side-profile, 8 faces at 22.5° intervals */
+.dia-face { --r:0deg; position:absolute; width:70px; height:80px; left:0; top:0;
+  transform:rotateY(var(--r));
+  clip-path:polygon(28% 0%, 72% 0%, 100% 28%, 50% 100%, 0% 28%);
+  background:linear-gradient(
+    180deg,
+    rgba(167,243,208,.32) 0%,
+    rgba(52,211,153,.22) 28%,
+    rgba(16,185,129,.10) 60%,
+    rgba(5,150,105,.04) 100%
+  );
+  border:1px solid rgba(52,211,153,.3);
+  backface-visibility:visible; }
 
-/* Pavilion facets — 8 lower inverted triangular faces */
-.em-pav { --r:0deg; position:absolute; width:38px; height:36px;
-  transform-origin:top center;
-  transform:rotateY(var(--r)) translateZ(26px) rotateX(55deg);
-  clip-path:polygon(0% 0%, 100% 0%, 50% 100%);
-  background:linear-gradient(0deg, rgba(16,185,129,.08), rgba(52,211,153,.25));
-  border-top:1px solid rgba(52,211,153,.4);
-  left:-19px; top:0; }
-.em-pav::after { content:''; position:absolute; inset:0;
-  background:linear-gradient(135deg, transparent, rgba(167,243,208,.1) 50%, transparent);
-  clip-path:inherit; }
+/* Alternating faces get a different highlight for depth */
+.dia-face:nth-child(odd) {
+  background:linear-gradient(
+    180deg,
+    rgba(209,250,229,.28) 0%,
+    rgba(110,231,183,.18) 28%,
+    rgba(16,185,129,.08) 60%,
+    rgba(5,150,105,.02) 100%
+  ); }
 
-/* Table — flat octagonal top cap */
-.em-table { position:absolute; width:36px; height:36px;
-  transform:rotateX(90deg) translateZ(18px);
-  clip-path:polygon(30% 0%,70% 0%,100% 30%,100% 70%,70% 100%,30% 100%,0% 70%,0% 30%);
-  background:linear-gradient(135deg, rgba(52,211,153,.4), rgba(16,185,129,.15));
-  border:1px solid rgba(167,243,208,.5);
-  left:-18px; top:-18px; }
+/* Light refraction shimmer on each face */
+.dia-face::after { content:''; position:absolute; inset:0;
+  clip-path:inherit;
+  background:linear-gradient(105deg, transparent 30%, rgba(255,255,255,.15) 48%, rgba(255,255,255,.05) 52%, transparent 70%);
+  animation:diaShimmer 3s ease-in-out infinite;
+  animation-delay:calc(var(--r) / 360 * 3s); }
+@keyframes diaShimmer { 0%,100% { opacity:.3; } 50% { opacity:1; } }
 
-/* Glow underneath */
-.emerald__glow { position:absolute; width:110px; height:110px; border-radius:50%;
-  background:radial-gradient(circle, rgba(16,185,129,.45), rgba(52,211,153,.12) 50%, transparent 72%);
-  animation:emeraldGlow 2s ease-in-out infinite alternate; filter:blur(16px); }
-@keyframes emeraldSpin {
-  0%   { transform:rotateX(-25deg) rotateY(0deg); }
-  25%  { transform:rotateX(-5deg) rotateY(90deg); }
-  50%  { transform:rotateX(20deg) rotateY(180deg); }
-  75%  { transform:rotateX(-5deg) rotateY(270deg); }
-  100% { transform:rotateX(-25deg) rotateY(360deg); }
-}
-@keyframes emeraldGlow { 0% { opacity:.4; transform:scale(.8); } 100% { opacity:1; transform:scale(1.2); } }
+/* Glow */
+.emerald__glow { position:absolute; width:100px; height:100px; border-radius:50%;
+  background:radial-gradient(circle, rgba(16,185,129,.5), rgba(52,211,153,.12) 50%, transparent 72%);
+  animation:diaGlow 2s ease-in-out infinite alternate; filter:blur(18px);
+  top:50%; left:50%; transform:translate(-50%,-50%); }
+
+@keyframes diaSpin { to { transform:rotateY(360deg); } }
+@keyframes diaGlow { 0% { opacity:.35; transform:translate(-50%,-50%) scale(.8); } 100% { opacity:.9; transform:translate(-50%,-50%) scale(1.2); } }
 .loader__meta { display:flex; flex-direction:column; align-items:center; gap:12px; width:min(300px,70vw); }
 .loader__label { font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:var(--ink-dim); }
 .loader__bar { width:100%; height:2px; background:rgba(140,190,255,.14); border-radius:2px; overflow:hidden; }
