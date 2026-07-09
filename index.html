@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05060a" />
+  <meta name="description" content="BestTech — engineering across Factory Automation & Digital Twins, IT & Cloud, Cyber Security, Construction Digital Twins, Machine Learning & AI, and Robotics." />
+  <title>BestTech · Engineering the Digital Future</title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2305060a'/%3E%3Cpath d='M15 8 H25 L32 15 V25 L25 32 H15 L8 25 V15 Z' fill='%2310b981' stroke='%23a7f3d0' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M16.5 13 H23.5 L28 17.5 V22.5 L23.5 27 H16.5 L12 22.5 V17.5 Z' fill='none' stroke='%23d1fae5' stroke-width='1' opacity='.7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Boot loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__core"><div class="loader__ring"></div><div class="loader__ring loader__ring--2"></div><div class="loader__glyph">BT</div></div>
+    <div class="loader__meta">
+      <span class="loader__label" data-i18n="loader.label">Initializing BestTech</span>
+      <div class="loader__bar"><i id="loaderFill"></i></div>
+      <span class="loader__pct" id="loaderPct">0%</span>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <canvas id="webgl" class="webgl"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="hud" aria-hidden="true">
+    <span class="hud__corner hud__corner--tl"></span><span class="hud__corner hud__corner--tr"></span>
+    <span class="hud__corner hud__corner--bl"></span><span class="hud__corner hud__corner--br"></span>
+    <span class="hud__tick hud__tick--l">BESTTECH · SYS</span>
+    <span class="hud__tick hud__tick--r">6 DOMAINS · LIVE</span>
+  </div>
+
+  <!-- Nav -->
+  <header class="dock" id="dock">
+    <a class="dock__brand" href="#home" data-scroll data-cursor>
+      <span class="gem" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <defs>
+            <linearGradient id="gemFill" x1="8" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6ee7b7"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#065f46"/>
+            </linearGradient>
+            <linearGradient id="gemShine" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M14 4 H26 L36 14 V26 L26 36 H14 L4 26 V14 Z" fill="url(#gemFill)" stroke="#a7f3d0" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M15.5 10 H24.5 L30 15.5 V24.5 L24.5 30 H15.5 L10 24.5 V15.5 Z" fill="none" stroke="#d1fae5" stroke-width="1" opacity=".6"/>
+          <path d="M14 4 L15.5 10 M26 4 L24.5 10 M36 14 L30 15.5 M36 26 L30 24.5 M26 36 L24.5 30 M14 36 L15.5 30 M4 26 L10 24.5 M4 14 L10 15.5" stroke="#6ee7b7" stroke-width=".8" opacity=".5"/>
+          <path class="gem-shine" d="M15.5 10 H24.5 L20 21 Z" fill="url(#gemShine)"/>
+        </svg>
+      </span>
+      BestTech
+    </a>
+    <nav class="dock__nav">
+      <a href="#home" data-scroll data-cursor class="is-active" data-i18n="nav.home">Home</a>
+      <a href="#services" data-scroll data-cursor data-i18n="nav.services">Services</a>
+      <a href="#why" data-scroll data-cursor data-i18n="nav.why">Why us</a>
+      <a href="#team" data-scroll data-cursor data-i18n="nav.team">Team</a>
+      <a href="#partners" data-scroll data-cursor data-i18n="nav.partners">Partners</a>
+      <a href="#contact" data-scroll data-cursor data-i18n="nav.contact">Contact</a>
+    </nav>
+    <a class="dock__cta" href="#contact" data-scroll data-cursor data-magnetic data-i18n="nav.cta">Get in touch</a>
+  </header>
+
+  <main class="stage">
+
+    <!-- HERO · service carousel -->
+    <section class="panel panel--hero" id="home">
+      <div class="hero">
+        <p class="hero__eyebrow"><b id="svcNum">01</b><span class="eb-sep"></span><span id="svcTag">Industry 4.0</span></p>
+        <h1 class="hero__title"><span class="grad" id="svcName">Factory Automation &amp; Digital Twin</span></h1>
+        <p class="hero__sub" id="svcDesc">Living digital twins of production lines — robots, AMRs and control systems mirrored, simulated and optimized in real time.</p>
+        <div class="svc-tags" id="svcTags"></div>
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--glow" data-scroll data-cursor data-magnetic><span data-i18n="hero.cta">Book a consultation</span> <span class="btn__arrow">→</span></a>
+          <a href="#services" class="btn btn--ghost" data-scroll data-cursor data-i18n="hero.all">All services</a>
+        </div>
+      </div>
+
+      <!-- carousel controls -->
+      <div class="carousel-ui" id="carousel">
+        <button class="car-arrow" id="carPrev" data-cursor aria-label="Previous service">&#8249;</button>
+        <div class="car-dots" id="carDots"></div>
+        <button class="car-arrow" id="carNext" data-cursor aria-label="Next service">&#8250;</button>
+      </div>
+      <div class="orbit-hint" aria-hidden="true" data-i18n="orbit">Drag to rotate · Scroll to zoom</div>
+      <a href="#services" class="scroll-hint" data-scroll data-cursor aria-label="Scroll"><span data-i18n="scroll">SCROLL</span><i></i></a>
+    </section>
+
+    <!-- SERVICES grid -->
+    <section class="panel" id="services">
+      <div class="section-head">
+        <p class="section-head__kick" data-reveal data-i18n="svc.kick">What we do</p>
+        <h2 class="section-head__title" data-reveal data-i18n="svc.title">Six engineering domains, one&nbsp;partner</h2>
+        <p class="section-head__sub" data-reveal data-i18n="svc.sub">Tap a service to preview its live 3D world in the hero above.</p>
+      </div>
+      <div class="cards" id="svcCards"><!-- injected by app.js from the field metadata --></div>
+    </section>
+
+    <!-- WHY -->
+    <section class="panel" id="why">
+      <div class="signal">
+        <div class="signal__text">
+          <p class="section-head__kick" data-reveal data-i18n="why.kick">Why BestTech</p>
+          <h2 class="section-head__title" data-reveal data-i18n="why.title">Digital-twin thinking across every&nbsp;domain</h2>
+          <p class="signal__body" data-reveal data-i18n="why.body">We don't just build software — we build living, simulated models of your
+            systems, from factory floors to city blocks to neural networks, so you can predict and optimize before you commit.</p>
+          <ul class="signal__list">
+            <li data-reveal><b data-i18n="why.e2e">End-to-end</b> <span data-i18n="why.e2e.desc">— strategy, engineering, security and operations under one roof</span></li>
+            <li data-reveal><b data-i18n="why.sim">Simulation-first</b> <span data-i18n="why.sim.desc">— validate in a digital twin before touching production</span></li>
+            <li data-reveal><b data-i18n="why.sec">Secure by design</b> <span data-i18n="why.sec.desc">— zero-trust and monitoring baked into every build</span></li>
+          </ul>
+        </div>
+        <div class="signal__stats">
+          <div class="stat" data-reveal><span class="stat__num" data-count="6">0</span><span class="stat__lbl" data-i18n="why.stat.domains">domains</span></div>
+          <div class="stat" data-reveal><span class="stat__num" data-count="120">0</span><span class="stat__lbl" data-i18n="why.stat.projects">projects shipped</span></div>
+          <div class="stat" data-reveal><span class="stat__num" data-count="99" data-suffix="%">0</span><span class="stat__lbl" data-i18n="why.stat.uptime">uptime SLA</span></div>
+          <div class="stat" data-reveal><span class="stat__num" data-count="24" data-suffix="/7">0</span><span class="stat__lbl" data-i18n="why.stat.soc">SOC monitoring</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="panel" id="process">
+      <div class="section-head">
+        <p class="section-head__kick" data-reveal data-i18n="proc.kick">How we work</p>
+        <h2 class="section-head__title" data-reveal data-i18n="proc.title">From idea to a running, monitored&nbsp;system</h2>
+      </div>
+      <div class="flow">
+        <div class="step" data-reveal data-cursor><span class="step__n">01</span><h4 data-i18n="proc.s1.title">Discover</h4><p data-i18n="proc.s1.desc">Map your systems, data and goals into a shared model.</p><span class="step__pill" data-i18n="proc.s1.pill">strategy</span></div>
+        <div class="step" data-reveal data-cursor style="--d:.08s"><span class="step__n">02</span><h4 data-i18n="proc.s2.title">Design</h4><p data-i18n="proc.s2.desc">Architect the digital twin, pipelines and interfaces.</p><span class="step__pill" data-i18n="proc.s2.pill">architecture</span></div>
+        <div class="step" data-reveal data-cursor style="--d:.16s"><span class="step__n">03</span><h4 data-i18n="proc.s3.title">Build</h4><p data-i18n="proc.s3.desc">Engineer it — software, ML, robotics, infrastructure.</p><span class="step__pill" data-i18n="proc.s3.pill">engineering</span></div>
+        <div class="step" data-reveal data-cursor style="--d:.24s"><span class="step__n">04</span><h4 data-i18n="proc.s4.title">Secure</h4><p data-i18n="proc.s4.desc">Harden with zero-trust, testing and 24/7 monitoring.</p><span class="step__pill" data-i18n="proc.s4.pill">security</span></div>
+        <div class="step" data-reveal data-cursor style="--d:.32s"><span class="step__n">05</span><h4 data-i18n="proc.s5.title">Operate</h4><p data-i18n="proc.s5.desc">Run, observe and optimize against the live twin.</p><span class="step__pill" data-i18n="proc.s5.pill">ops</span></div>
+      </div>
+    </section>
+
+    <!-- OUR TEAM -->
+    <section class="panel" id="team">
+      <div class="section-head">
+        <p class="section-head__kick" data-reveal data-i18n="team.kick">Our team</p>
+        <h2 class="section-head__title" data-reveal data-i18n="team.title">The engineers behind&nbsp;BestTech</h2>
+        <p class="section-head__sub" data-reveal data-i18n="team.sub">A senior team across machine learning, computer vision, robotics, factory automation and full-stack engineering.</p>
+      </div>
+      <div class="team-grid" id="teamGrid" aria-busy="true"><!-- injected from Supabase (with static fallback) --></div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="panel" id="partners">
+      <div class="section-head">
+        <p class="section-head__kick" data-reveal data-i18n="part.kick">Trusted by</p>
+        <h2 class="section-head__title" data-reveal data-i18n="part.title">Our partners</h2>
+        <p class="section-head__sub" data-reveal data-i18n="part.sub">We collaborate with leading institutions and companies across industry, academia, and innovation.</p>
+      </div>
+      <div class="partner-grid">
+        <article class="pcard" data-tilt data-cursor data-reveal style="--i:0;--d:0s">
+          <div class="card__glow"></div>
+          <div class="pcard__logo">
+            <!-- 3D cube + gear: digital engineering -->
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M24 6l14 8v16l-14 8L10 30V14z" stroke="var(--cyan)" stroke-width="1.2" fill="var(--cyan)" fill-opacity=".04"/>
+              <path d="M24 6v16l14-8M24 22l-14-8M24 22v16" stroke="var(--cyan)" stroke-width="1" opacity=".5"/>
+              <circle cx="35" cy="35" r="7" stroke="var(--live)" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <circle cx="35" cy="35" r="3" fill="var(--live)" fill-opacity=".35"/>
+              <text x="20" y="18" font-size="5" font-weight="700" fill="var(--cyan)" opacity=".7">3D</text>
+            </svg>
+          </div>
+          <h3 data-i18n="part.3da">3D Automation Co., Ltd.</h3>
+          <p class="pcard__type" data-i18n="part.3da.type">Digital Engineering Partner</p>
+          <p class="pcard__desc" data-i18n="part.3da.desc">Digital twins, virtual commissioning, smart manufacturing & robot automation.</p>
+        </article>
+        <article class="pcard" data-tilt data-cursor data-reveal style="--i:1;--d:.08s">
+          <div class="card__glow"></div>
+          <div class="pcard__logo">
+            <!-- Academic shield + book: university -->
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M24 4L8 12v12c0 10.5 6.8 17.6 16 20 9.2-2.4 16-9.5 16-20V12z" stroke="var(--azure)" stroke-width="1.2" fill="var(--azure)" fill-opacity=".04"/>
+              <path d="M16 20l8 4 8-4v8l-8 4-8-4z" stroke="var(--azure)" stroke-width="1.1" fill="var(--azure)" fill-opacity=".1"/>
+              <path d="M24 24v8M24 12v4" stroke="var(--azure)" stroke-width="1" opacity=".5"/>
+              <circle cx="24" cy="12" r="2.5" fill="var(--azure)" fill-opacity=".3" stroke="var(--azure)" stroke-width=".8"/>
+            </svg>
+          </div>
+          <h3 data-i18n="part.yu">Yeungnam University</h3>
+          <p class="pcard__type" data-i18n="part.yu.type">Academic Research & Engineering</p>
+          <p class="pcard__desc" data-i18n="part.yu.desc">Gyeongsan's #1 private university outside Seoul — AI, engineering & digital convergence research.</p>
+        </article>
+        <article class="pcard" data-tilt data-cursor data-reveal style="--i:2;--d:.16s">
+          <div class="card__glow"></div>
+          <div class="pcard__logo">
+            <!-- Circuit hub: tech innovation -->
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="14" y="14" width="20" height="20" rx="4" stroke="var(--live)" stroke-width="1.2" fill="var(--live)" fill-opacity=".04"/>
+              <path d="M24 8v6M24 34v6M8 24h6M34 24h6M12 12l4 4M32 12l-4 4M12 36l4-4M32 36l-4-4" stroke="var(--live)" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+              <rect x="19" y="19" width="10" height="10" rx="2" stroke="var(--live)" stroke-width="1.1" fill="var(--live)" fill-opacity=".12"/>
+              <circle cx="24" cy="24" r="2" fill="var(--live)" fill-opacity=".5"/>
+            </svg>
+          </div>
+          <h3 data-i18n="part.itp">IT Park Uzbekistan</h3>
+          <p class="pcard__type" data-i18n="part.itp.type">Innovation & Technology Hub</p>
+          <p class="pcard__desc" data-i18n="part.itp.desc">National IT ecosystem — startup incubation, tech education & industry acceleration.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- tech marquee -->
+    <section class="panel panel--tech">
+      <p class="techlbl" data-reveal data-i18n="tech.label">Built on the tools your teams already trust</p>
+      <div class="techband"><div class="marquee">
+        <span>ROS 2<i></i>NVIDIA Isaac<i></i>Kubernetes<i></i>PyTorch<i></i>OPC-UA<i></i>Terraform<i></i>Grafana<i></i>BIM / IFC<i></i>Zero-Trust<i></i>TensorRT<i></i>Edge AI<i></i></span>
+        <span>ROS 2<i></i>NVIDIA Isaac<i></i>Kubernetes<i></i>PyTorch<i></i>OPC-UA<i></i>Terraform<i></i>Grafana<i></i>BIM / IFC<i></i>Zero-Trust<i></i>TensorRT<i></i>Edge AI<i></i></span>
+      </div></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="panel panel--cta" id="contact">
+      <div class="cta">
+        <h2 class="cta__title" data-i18n-cta-pre>Let's build your <span class="grad grad--tech">digital future</span>.</h2>
+        <p class="cta__sub" data-reveal data-i18n="cta.sub">Tell us the system you want to mirror, automate, secure or make intelligent — we'll scope it with you.</p>
+        <a href="mailto:akobirmusoudemy@gmail.com?subject=BestTech%20project%20enquiry" class="btn btn--glow btn--lg" data-cursor data-magnetic><span data-i18n="cta.btn">Start a project</span> <span class="btn__arrow">→</span></a>
+
+        <div class="contact-channels" data-reveal>
+          <a href="mailto:akobirmusoudemy@gmail.com" class="ch-link" data-cursor>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 6 10-6"/></svg>
+            <span>akobirmusoudemy@gmail.com</span>
+          </a>
+          <a href="tel:+821042139499" class="ch-link" data-cursor>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <span>+82 10-4213-9499</span>
+          </a>
+          <a href="https://t.me/besttech_dt_it_ai_fa_cs" target="_blank" rel="noopener" class="ch-link" data-cursor>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            <span>@besttech_dt_it_ai_fa_cs</span>
+          </a>
+        </div>
+
+        <div class="socials" data-reveal>
+          <a href="#" class="soc-btn" data-cursor aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="soc-btn" data-cursor aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.025 4.388 11.018 10.125 11.927v-8.437H7.078v-3.49h3.047V9.41c0-3.024 1.792-4.695 4.533-4.695 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796v8.437C19.612 23.09 24 18.098 24 12.073z"/></svg>
+          </a>
+          <a href="#" class="soc-btn" data-cursor aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+
+        <footer class="foot" data-reveal>
+          <span data-i18n="foot.tagline">BestTech · Engineering the Digital Future</span>
+          <span data-i18n="foot.domains">Automation · Cloud · Security · Construction · AI · Robotics</span>
+          <span>© 2025 BestTech</span>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

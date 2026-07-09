@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>BestTech · Team Admin</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2305060a'/%3E%3Cpath d='M15 8 H25 L32 15 V25 L25 32 H15 L8 25 V15 Z' fill='%2310b981' stroke='%23a7f3d0' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin">
+  <header class="abar">
+    <a class="dock__brand" href="../index.html">
+      <span class="gem" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none">
+        <defs><linearGradient id="g1" x1="8" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#6ee7b7"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#065f46"/></linearGradient></defs>
+        <path d="M14 4 H26 L36 14 V26 L26 36 H14 L4 26 V14 Z" fill="url(#g1)" stroke="#a7f3d0" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M15.5 10 H24.5 L30 15.5 V24.5 L24.5 30 H15.5 L10 24.5 V15.5 Z" fill="none" stroke="#d1fae5" stroke-width="1" opacity=".6"/>
+      </svg></span>
+      BestTech <small>Admin</small>
+    </a>
+    <button id="logout" hidden>Log out</button>
+  </header>
+
+  <main class="awrap">
+    <section id="login" class="acard login">
+      <h1>Team Admin</h1>
+      <p>Enter the admin password to manage team members.</p>
+      <form id="loginForm">
+        <input type="password" id="pw" placeholder="Admin password" autocomplete="current-password" required />
+        <button class="btn btn--glow" type="submit">Sign in</button>
+        <p class="err" id="loginErr"></p>
+      </form>
+    </section>
+
+    <section id="panel" hidden>
+      <div class="ahead">
+        <h1>Team members</h1>
+        <button class="btn btn--glow" id="addBtn">+ Add member</button>
+      </div>
+      <div class="rows" id="rows"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <form class="acard editor" id="editor">
+      <h2 id="editorTitle">Edit member</h2>
+      <input type="hidden" id="f_id" />
+      <label>Full name<input id="f_name" required maxlength="120" /></label>
+      <label>Role / position<input id="f_role" maxlength="120" /></label>
+      <label>Expertise<textarea id="f_expertise" rows="3" maxlength="400"></textarea></label>
+      <div class="row2">
+        <label>Experience (years)<input id="f_exp" type="number" min="0" max="80" /></label>
+        <label>Display order<input id="f_order" type="number" min="0" max="999" /></label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn--ghost" id="cancel">Cancel</button>
+        <button type="submit" class="btn btn--glow">Save</button>
+      </div>
+      <p class="err" id="editErr"></p>
+    </form>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
