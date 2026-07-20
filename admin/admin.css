@@ -10,7 +10,8 @@ body.admin { cursor: auto; overflow-x: hidden; }
 .awrap { max-width:900px; margin:0 auto; padding:44px var(--edge) 90px; }
 .acard { background:linear-gradient(160deg,rgba(150,190,255,.08),rgba(120,150,255,.02)); border:1px solid var(--glass-line);
   border-radius:22px; padding:34px; backdrop-filter:blur(18px); box-shadow:var(--shadow-deep); }
-.login { max-width:420px; margin:7vh auto 0; text-align:center; }
+.login { max-width:420px; margin:0 auto; text-align:center; }
+.awrap:has(.login:not([hidden])) { display:flex; align-items:center; justify-content:center; min-height:calc(100vh - 70px); padding-top:0; padding-bottom:0; }
 .login h1 { font-size:26px; margin-bottom:8px; }
 .login p { color:var(--ink-dim); font-size:14px; margin-bottom:24px; }
 .login form { display:flex; flex-direction:column; gap:14px; }
