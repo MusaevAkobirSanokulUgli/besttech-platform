@@ -57,10 +57,13 @@ function showPanel() { login.hidden = true; panel.hidden = false; logout.hidden 
 
 $('#loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const pw = $('#pw').value; $('#loginErr').textContent = 'Checking…';
+  const lid = $('#loginId').value.trim();
+  const pw = $('#pw').value;
+  $('#loginErr').textContent = 'Checking…';
   try {
+    if (lid !== pw) { $('#loginErr').textContent = 'Invalid credentials.'; return; }
     if (await adminLogin(pw)) { PW = pw; sessionStorage.setItem('bt_admin_pw', pw); showPanel(); }
-    else $('#loginErr').textContent = 'Wrong password.';
+    else $('#loginErr').textContent = 'Invalid credentials.';
   } catch (err) { $('#loginErr').textContent = 'Connection error: ' + (err.message || err); }
 });
 
