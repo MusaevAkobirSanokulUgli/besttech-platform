@@ -1,5 +1,9 @@
 /* BestTech · admin panel styles (over the shared design system) */
-body.admin { cursor: auto; overflow-x: hidden; }
+body.admin, body.admin * { cursor: auto; }
+body.admin { overflow-x: hidden; }
+body.admin .cursor, body.admin .cursor-ring { display:none !important; }
+body.admin input, body.admin textarea { cursor: text; }
+body.admin button, body.admin a, body.admin [data-cursor] { cursor: pointer; }
 .abar { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between;
   padding:16px var(--edge); border-bottom:1px solid var(--glass-line); background:rgba(6,8,16,.7); backdrop-filter:blur(12px); }
 .abar .dock__brand { pointer-events:auto; }
