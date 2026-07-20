@@ -9,7 +9,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const initials = (n) => n.trim().split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase();
 
 let PW = sessionStorage.getItem('bt_admin_pw') || '';
-const login = $('#login'), panel = $('#panel'), logout = $('#logout'), modal = $('#modal');
+const login = $('#login'), panel = $('#panel'), logout = $('#logout'), modal = $('#modal'), adminBar = $('#adminBar');
 
 async function renderRows() {
   const rows = $('#rows');
@@ -53,7 +53,7 @@ async function remove(id, name) {
   catch (e) { alert('Delete failed: ' + (e.message || e)); }
 }
 
-function showPanel() { login.hidden = true; login.style.display = 'none'; panel.hidden = false; logout.hidden = false; renderRows(); }
+function showPanel() { login.hidden = true; login.style.display = 'none'; adminBar.hidden = false; panel.hidden = false; renderRows(); }
 
 $('#loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();

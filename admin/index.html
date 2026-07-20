@@ -10,7 +10,35 @@
   <link rel="stylesheet" href="admin.css" />
 </head>
 <body class="admin">
-  <header class="abar">
+
+  <!-- LOGIN — lives outside <main> so no parent filter/transform can break fixed centering -->
+  <div id="login" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <svg viewBox="0 0 40 40" fill="none" width="52" height="52">
+          <defs><linearGradient id="lg" x1="8" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#6ee7b7"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#065f46"/></linearGradient></defs>
+          <path d="M14 4 H26 L36 14 V26 L26 36 H14 L4 26 V14 Z" fill="url(#lg)" stroke="#a7f3d0" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1 class="login-title">Welcome back</h1>
+      <p class="login-sub">Sign in to BestTech Admin Panel</p>
+      <form id="loginForm" class="login-form">
+        <div class="field">
+          <label for="loginId">Login</label>
+          <input type="text" id="loginId" placeholder="Enter your login" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="pw">Password</label>
+          <input type="password" id="pw" placeholder="Enter your password" autocomplete="current-password" required />
+        </div>
+        <button class="login-btn" type="submit">Sign in</button>
+        <p class="err" id="loginErr"></p>
+      </form>
+      <p class="login-footer">&copy; 2025 BestTech · Engineering the Digital Future</p>
+    </div>
+  </div>
+
+  <header class="abar" id="adminBar" hidden>
     <a class="dock__brand" href="../index.html">
       <span class="gem" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none">
         <defs><linearGradient id="g1" x1="8" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#6ee7b7"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#065f46"/></linearGradient></defs>
@@ -19,36 +47,10 @@
       </svg></span>
       BestTech <small>Admin</small>
     </a>
-    <button id="logout" hidden>Log out</button>
+    <button id="logout">Log out</button>
   </header>
 
   <main class="awrap">
-    <section id="login" class="login-screen">
-      <div class="login-card">
-        <div class="login-logo">
-          <svg viewBox="0 0 40 40" fill="none" width="48" height="48">
-            <defs><linearGradient id="lg" x1="8" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#6ee7b7"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#065f46"/></linearGradient></defs>
-            <path d="M14 4 H26 L36 14 V26 L26 36 H14 L4 26 V14 Z" fill="url(#lg)" stroke="#a7f3d0" stroke-width="1.5" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <h1 class="login-title">Welcome back</h1>
-        <p class="login-sub">Sign in to BestTech Admin Panel</p>
-        <form id="loginForm" class="login-form">
-          <div class="field">
-            <label for="loginId">Login</label>
-            <input type="text" id="loginId" placeholder="Enter your login" autocomplete="username" required />
-          </div>
-          <div class="field">
-            <label for="pw">Password</label>
-            <input type="password" id="pw" placeholder="Enter your password" autocomplete="current-password" required />
-          </div>
-          <button class="login-btn" type="submit">Sign in</button>
-          <p class="err" id="loginErr"></p>
-        </form>
-        <p class="login-footer">&copy; 2025 BestTech · Engineering the Digital Future</p>
-      </div>
-    </section>
-
     <section id="panel" hidden>
       <div class="ahead">
         <h1>Team members</h1>
