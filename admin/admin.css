@@ -1,24 +1,102 @@
 /* BestTech · admin panel styles (over the shared design system) */
-body.admin, body.admin * { cursor: auto; }
+body.admin, body.admin * { cursor: auto !important; }
 body.admin { overflow-x: hidden; }
-body.admin .cursor, body.admin .cursor-ring { display:none !important; }
-body.admin input, body.admin textarea { cursor: text; }
-body.admin button, body.admin a, body.admin [data-cursor] { cursor: pointer; }
+body.admin .cursor, body.admin .cursor-ring, body.admin .grain, body.admin .vignette, body.admin .hud { display:none !important; }
+body.admin input, body.admin textarea { cursor: text !important; }
+body.admin button, body.admin a, body.admin [data-cursor] { cursor: pointer !important; }
+
+/* ── Header bar ─────────────────────────────────────────── */
 .abar { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between;
-  padding:16px var(--edge); border-bottom:1px solid var(--glass-line); background:rgba(6,8,16,.7); backdrop-filter:blur(12px); }
+  padding:16px var(--edge); border-bottom:1px solid var(--glass-line); background:rgba(6,8,16,.85); backdrop-filter:blur(16px); }
 .abar .dock__brand { pointer-events:auto; }
 .abar .dock__brand small { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint); margin-left:8px; }
 #logout { background:var(--glass); border:1px solid var(--glass-line); color:var(--ink); padding:9px 18px; border-radius:100px; font-size:13px; cursor:pointer; transition:border-color .3s,color .3s; }
 #logout:hover { border-color:rgba(140,200,255,.5); }
 
+/* ── Layout wrapper ─────────────────────────────────────── */
 .awrap { max-width:900px; margin:0 auto; padding:44px var(--edge) 90px; }
-.awrap:has(.login:not([hidden])) { display:grid; place-items:center; min-height:calc(100dvh - 65px); padding:20px var(--edge); }
+
+/* ── Login screen — full viewport centered ──────────────── */
+.login-screen {
+  position: fixed; inset: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(16,185,129,.06) 0%, transparent 70%),
+              radial-gradient(140% 120% at 50% -10%, #0b1024 0%, #080a14 45%, #05060a 100%);
+}
+.login-screen[hidden] { display: none; }
+
+.login-card {
+  width: min(440px, 100%);
+  padding: 44px 38px 36px;
+  background: linear-gradient(160deg, rgba(150,190,255,.07), rgba(120,150,255,.02) 70%);
+  border: 1px solid rgba(150,190,255,.12);
+  border-radius: 24px;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 40px 100px -30px rgba(0,0,0,.7), 0 0 80px -20px rgba(16,185,129,.08);
+  text-align: center;
+}
+
+.login-logo { margin-bottom: 20px; }
+.login-logo svg { filter: drop-shadow(0 0 20px rgba(16,185,129,.35)); }
+
+.login-title {
+  font-size: 28px; font-weight: 700; letter-spacing: -.02em;
+  color: var(--ink); margin-bottom: 6px;
+}
+.login-sub {
+  font-size: 14px; color: var(--ink-dim); margin-bottom: 32px;
+}
+
+.login-form { display: flex; flex-direction: column; gap: 18px; }
+
+.field { display: flex; flex-direction: column; gap: 7px; text-align: left; }
+.field label {
+  font-size: 13px; font-weight: 500; color: var(--ink-dim);
+  letter-spacing: .02em;
+}
+.field input {
+  width: 100%;
+  background: rgba(8,12,24,.7);
+  border: 1px solid rgba(150,190,255,.12);
+  border-radius: 12px;
+  color: var(--ink);
+  padding: 14px 16px;
+  font: inherit; font-size: 15px;
+  transition: border-color .25s, box-shadow .25s;
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--live);
+  box-shadow: 0 0 0 3px rgba(56,245,176,.1), 0 0 20px -6px rgba(16,185,129,.2);
+}
+.field input::placeholder { color: var(--ink-faint); }
+
+.login-btn {
+  width: 100%; padding: 14px;
+  margin-top: 6px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: none; border-radius: 12px;
+  color: #fff; font: inherit; font-size: 15px; font-weight: 600;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: transform .2s var(--ease), box-shadow .3s;
+  box-shadow: 0 4px 24px -4px rgba(16,185,129,.4);
+}
+.login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px -4px rgba(16,185,129,.5);
+}
+.login-btn:active { transform: translateY(0); }
+
+.login-footer {
+  margin-top: 28px;
+  font-size: 11px; color: var(--ink-faint); letter-spacing: .04em;
+}
+
+/* ── Shared form styles (for panel editor) ──────────────── */
 .acard { background:linear-gradient(160deg,rgba(150,190,255,.08),rgba(120,150,255,.02)); border:1px solid var(--glass-line);
   border-radius:22px; padding:34px; backdrop-filter:blur(18px); box-shadow:var(--shadow-deep); }
-.login { width:min(420px, 100%); text-align:center; }
-.login h1 { font-size:26px; margin-bottom:8px; }
-.login p { color:var(--ink-dim); font-size:14px; margin-bottom:24px; }
-.login form { display:flex; flex-direction:column; gap:14px; }
 
 input, textarea { width:100%; background:rgba(10,14,26,.6); border:1px solid var(--glass-line); border-radius:12px;
   color:var(--ink); padding:13px 16px; font:inherit; font-size:14px; resize:vertical; }

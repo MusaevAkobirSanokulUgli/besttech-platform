@@ -53,7 +53,7 @@ async function remove(id, name) {
   catch (e) { alert('Delete failed: ' + (e.message || e)); }
 }
 
-function showPanel() { login.hidden = true; panel.hidden = false; logout.hidden = false; renderRows(); }
+function showPanel() { login.hidden = true; login.style.display = 'none'; panel.hidden = false; logout.hidden = false; renderRows(); }
 
 $('#loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
